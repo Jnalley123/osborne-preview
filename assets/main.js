@@ -202,8 +202,9 @@
       // send the wording the visitor chose ("1705 Edson Drive — Ventanas at Westlake"), not the short option code
       const pick = form.querySelector('select[name="interest"]');
       if (pick && pick.selectedOptions[0]) data.set('interest', pick.selectedOptions[0].textContent.trim().slice(0, 120));
-      // the hub has no separate field for the source, so it rides at the end of the message
+      // source goes as its own field; the message suffix stays until the hub build that reads the field is live
       const src = store.get();
+      if (src) data.set('source', src.slice(0, 120));
       if (src) data.set('message', (String(data.get('message') || '').slice(0, 3900) + '\n\n[Came from: ' + src + ']').trim());
       data.append('site', SITE_KEY);
       data.append('form', list ? 'Private list sign-up' : 'Contact enquiry');
